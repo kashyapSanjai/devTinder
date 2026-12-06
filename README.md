@@ -1,5 +1,8 @@
 # devTinder
 
+# connect ec2 with ssh
+ ssh -i ~/.ssh/devTinder-project.pem ubuntu@13.238.22.90
+
 # setup free ssl
 sudo apt update
 sudo apt install snapd -y
@@ -24,7 +27,7 @@ sudo certbot certonly \
   --webroot \
   -w /var/www/html \
   --preferred-profile shortlived \
-  --ip-address 52.65.86.122
+  --ip-address 13.238.22.90
 
 # above ip should be your ip
 
@@ -58,7 +61,7 @@ server {
         
         # Add index.php to the list if you are using PHP
         
-        server_name 52.65.86.122;
+        server_name 13.238.22.90;
 
         location ^~ /.well-known/acme-challenge/ {
                 root /var/www/html;
@@ -96,10 +99,10 @@ server {
     listen 443 ssl default_server;
     listen [::]:443 ssl default_server;
 
-    server_name 52.65.86.122;
+    server_name 13.238.22.90;
 
-    ssl_certificate /etc/letsencrypt/live/52.65.86.122/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/52.65.86.122/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/13.238.22.90/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/13.238.22.90/privkey.pem;
 
     ssl_protocols TLSv1.2 TLSv1.3;
 
