@@ -32,6 +32,10 @@ jobs:
       # - name: Run testsf
       #   run: npm test --if-present
 
+      - name: Test EC2 Connectivity
+        run: |
+          nc -vz -w 10 ${{ secrets.EC2_HOST }} 22
+
 
       - name: Validate SSH secret
         env:
